@@ -1236,8 +1236,11 @@ def checkFullCert (q d0 K0 : Nat) (keepQ lamMin t targ : Q) (sN sD : Int) (piece
   let qi : Int := q
   let exc := qNorm (qi - 1) (qi * (qi ^ (d0 + 1) - 1))
   let lamMax := qAdd (qOfInt qi) t
-  -- 0. Nonempty pieces, c2n > 0, gam >= 0, and exact contiguous stitching [lamMin, q + t]
-  let stitchOk := !(pieces.isEmpty) && checkStitching lamMin lamMax pieces
+  -- 0. Defensive low-density, slope-scale, and contiguous stitching guards on [lamMin, q + t]
+  let lowDensityOk := qLt (qOfInt 0) lamMin &&
+    qLe lamMin (qSub (qOfInt (qi - 1)) (qMul (qOfInt qi) targ)) &&
+    decide (0 < sN) && decide (sN ≤ sD)
+  let stitchOk := lowDensityOk && !(pieces.isEmpty) && checkStitching lamMin lamMax pieces
   -- 1. k = 0 .. q (line-free only, forced to WHNF strictly once per k)
   let lowOk := allNat (q + 1) (fun kn =>
     let k : Int := kn
@@ -1332,8 +1335,8 @@ set_option maxHeartbeats 1200000 in
 /-- (18) Theorem 4 — Full kernel-computed verification of `q = 7`: `5/(7 q^2) = 5/343` for `d = 2`
     (`> 71.4%` of `q^{-2}`) and `3/(4 q^2) = 3/196` for ALL `d ≥ 3` (`75%` of `q^{-2}`). -/
 theorem thm4_q7_five_sevenths_and_three_quarters_verified :
-    checkFullCert 7 2 320 ⟨778, 1000⟩ ⟨290, 49⟩ ⟨9, 10⟩ ⟨5, 343⟩ 9 10
-      [⟨⟨290, 49⟩, ⟨69, 10⟩, ⟨467, 5000⟩, ⟨9, 2000⟩, ⟨7, 1000000⟩, ⟨159, 1250⟩⟩,
+    checkFullCert 7 2 320 ⟨778, 1000⟩ ⟨289, 49⟩ ⟨9, 10⟩ ⟨5, 343⟩ 9 10
+      [⟨⟨289, 49⟩, ⟨69, 10⟩, ⟨467, 5000⟩, ⟨9, 2000⟩, ⟨7, 1000000⟩, ⟨159, 1250⟩⟩,
        ⟨⟨69, 10⟩, ⟨79, 10⟩, ⟨-2593, 50000⟩, ⟨487, 25000⟩, ⟨601, 5000000⟩, ⟨4099, 50000⟩⟩] = true ∧
     checkFullCert 7 3 320 ⟨778, 1000⟩ ⟨165, 28⟩ ⟨9, 10⟩ ⟨3, 196⟩ 1 1
       [⟨⟨165, 28⟩, ⟨69, 10⟩, ⟨119, 1250⟩, ⟨9, 2000⟩, ⟨7, 1000000⟩, ⟨1269, 10000⟩⟩,

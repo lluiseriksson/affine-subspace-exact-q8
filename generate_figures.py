@@ -51,8 +51,13 @@ ax.axhline(3*np.sqrt(3)-5, color="#b45309", linestyle=":", linewidth=1.0, zorder
 
 for idx, (b, v) in enumerate(zip(bars, vals_a)):
     txt = f"{v:.4f}"
-    ax.text(b.get_x() + b.get_width()/2, v + 0.0055, txt, ha="center", va="bottom",
-            fontsize=7.0, fontweight="bold", color="#b91c1c" if idx == 5 else "#111827")
+    if idx == 2:
+        # Place 0.1875 cleanly inside top of C47 blue bar to avoid dotted 3*sqrt(3)-5 line!
+        ax.text(b.get_x() + b.get_width()/2, v - 0.012, txt, ha="center", va="top",
+                fontsize=5.8, fontweight="bold", color="#ffffff")
+    else:
+        ax.text(b.get_x() + b.get_width()/2, v + 0.0055, txt, ha="center", va="bottom",
+                fontsize=7.0, fontweight="bold", color="#b91c1c" if idx == 5 else "#111827")
 
 ax.text(5, 0.11, "Char 2\n+ Odd", ha="center", va="center", fontsize=6.2, fontweight="bold", color="#ffffff")
 ax.set_xticks(x_a)
@@ -75,7 +80,7 @@ x_b = np.arange(len(qs_b))
 # Cycle 49 certified: q=4: (1/19)/(3/4)=0.0702; q=5: (1/5)/(4/5)=0.2500; q=7: (1/2)/(6/7)=0.5833; q=8: (1/2)/(7/8)=0.5714 (max dual was 0.78x)
 # Let's plot exact CERTIFIED d=2 fractions of (q-1)/q^3 (1:1 matching Table 2 of C49 vs C50!):
 c49_cert = [(1/19)/(3/4), (1/5)/(4/5), (1/2)/(6/7), (1/2)/(7/8)]
-c50_cert = [(1/10)/(3/4), (1/4)/(4/5), (5/7)/(6/7), 1.0694]  # q=8 certified exact 1.0694x!
+c50_cert = [(1/10)/(3/4), (1/4)/(4/5), (5/7)/(6/7), 1.0362]  # q=8 global non-stability bottleneck 1.0362x (dual 1.0694x)!
 
 w = 0.36
 ax.bar(x_b - w/2, c49_cert, width=w, color="#94a3b8", edgecolor="#334155", linewidth=0.6,
@@ -83,7 +88,7 @@ ax.bar(x_b - w/2, c49_cert, width=w, color="#94a3b8", edgecolor="#334155", linew
 bars_b1 = ax.bar(x_b[:3] + w/2, c50_cert[:3], width=w, color="#2563eb", edgecolor="#1e293b", linewidth=0.65,
                  zorder=3, label="C50 certified open ($d = 2$)")
 bars_b2 = ax.bar(x_b[3:] + w/2, c50_cert[3:], width=w, color="#dc2626", edgecolor="#1e293b", linewidth=0.65,
-                 zorder=3, label=r"C50 exact $q = 8$ ($\forall d \geq 2$)")
+                 zorder=3, label=r"C50 exact $q = 8$ (non-stab. margin)")
 bars_b = list(bars_b1) + list(bars_b2)
 ax.axhline(1.0, color="#15803d", linestyle="--", linewidth=1.1, zorder=2, label=r"Exact threshold ($1.00\times$)")
 
@@ -131,16 +136,16 @@ ax.bar([5, 6], [1.0 - 9**(-3), 1.0 - 11**(-3)], width=0.60, color=["#059669", "#
        zorder=3, label=r"Exact $q \geq 9$ ($d \to \infty$)")
 
 ann_c = [
-    (0,              1/12 + 0.025, r"$1/12$"),
-    (1 - w/2 - 0.05, 1/10 + 0.025, r"$1/10$"),
-    (1 + w/2 + 0.05, 2/11 + 0.028, r"$2/11$"),
-    (2 - w/2 - 0.06, 1/4  + 0.028, r"$1/4$"),
-    (2 + w/2 + 0.06, 3/10 + 0.030, r"$3/10$"),
-    (3 - w/2 - 0.06, 5/7  + 0.026, r"$5/7$"),
-    (3 + w/2 + 0.06, 3/4  + 0.030, r"$3/4$"),
+    (0.00,           1/12 + 0.025, r"$1/12$"),
+    (1 - w/2 - 0.12, 1/10 + 0.025, r"$1/10$"),
+    (1 + w/2 + 0.04, 2/11 + 0.028, r"$2/11$"),
+    (2 - w/2 - 0.10, 1/4  + 0.028, r"$1/4$"),
+    (2 + w/2 + 0.08, 3/10 + 0.030, r"$3/10$"),
+    (3 - w/2 - 0.11, 5/7  + 0.024, r"$5/7$"),
+    (3 + w/2 - 0.02, 3/4  + 0.048, r"$3/4$"),
 ]
 for xp, yp, txt in ann_c:
-    ax.text(xp, yp, txt, ha="center", va="bottom", fontsize=6.7, fontweight="bold", color="#111827")
+    ax.text(xp, yp, txt, ha="center", va="bottom", fontsize=6.3, fontweight="bold", color="#111827")
 
 ax.text(5.0, 1.04, r"ALL $q \geq 8$ EXACT!", ha="center", va="bottom",
         fontsize=8.3, fontweight="bold", color="#14532d")

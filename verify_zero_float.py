@@ -412,7 +412,10 @@ def verify_full_cert(
     d_den = Fraction(q ** d0 - 1, q ** d0)
     lam_max = Fraction(q) + t
 
-    # Exact contiguous stitching + sign checks
+    # Exact contiguous stitching + defensive low-density & sign guards
+    assert lam_min > 0, f"{label}: lam_min <= 0"
+    assert lam_min <= Fraction(q - 1) - Fraction(q) * targ, f"{label}: low-density gap lam_min={lam_min} > q-1-q*targ"
+    assert 0 < sN <= sD, f"{label}: invalid slope scale {sN}/{sD}"
     assert pieces[0][0] == lam_min, f"{label}: lamA != lam_min"
     assert pieces[-1][1] == lam_max, f"{label}: lamB != q + t"
     for i in range(len(pieces) - 1):
@@ -501,9 +504,9 @@ def check_3_theorem_3_q8_exact_all_d() -> None:
 def check_4_theorem_4_universal_breaking() -> None:
     # q = 7, d = 2: 5/(7 q^2) = 5/343 (over 71.4% of exact asymptotic gap!)
     verify_full_cert(
-        "q=7 d=2 [5/(7q^2)]", 7, 2, 320, Fraction(222, 1000), Fraction(290, 49), Fraction(9, 10), Fraction(5, 343), 9, 10,
+        "q=7 d=2 [5/(7q^2)]", 7, 2, 320, Fraction(222, 1000), Fraction(289, 49), Fraction(9, 10), Fraction(5, 343), 9, 10,
         [
-            (Fraction(290, 49), Fraction(69, 10), Fraction(467, 5000), Fraction(9, 2000), Fraction(7, 1000000), Fraction(159, 1250)),
+            (Fraction(289, 49), Fraction(69, 10), Fraction(467, 5000), Fraction(9, 2000), Fraction(7, 1000000), Fraction(159, 1250)),
             (Fraction(69, 10), Fraction(79, 10), Fraction(-2593, 50000), Fraction(487, 25000), Fraction(601, 5000000), Fraction(4099, 50000)),
         ],
     )
