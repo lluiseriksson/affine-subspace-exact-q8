@@ -1,0 +1,476 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Cyclic Dilation-Chain 2/9-Closure Rigidity Across All Prime Powers q >= 3, Integer d-Flat Moment and Projected Jamison-Brouwer-Schrijver Cliffs, Exact Determination for All Prime Powers q >= 8 (Settling Every Power of 2 >= 8 and Leaving Only 4 Open), and Sharpened Zero-Exception Universal Theta(q(-2)) Breaking Across All q >= 3, d >= 2},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+
+\title{\textbf{Cyclic Dilation-Chain $\frac{2}{9}$-Closure Rigidity Across All Prime Powers $q \ge 3$, Integer $d$-Flat Moment and Projected Jamison--Brouwer--Schrijver Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 8$ (Settling Every Power of $2 \ge 8$ and Leaving Only $4$ Open), and Sharpened Zero-Exception Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\lambda^*_q(n, d, 1, A)$ be the fraction of $d$-dimensional affine subspaces ($d$-flats) $F \subseteq \F_q^n$ with $|F \cap A| = 1$, and let $\lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A)$. Codimension-$d$ affine subspaces attain $c_q(d, 0) := \prod_{i=1}^d (1 - q^{-i})$. Prior midpoint-injection $\frac{2}{9}$-closure rigidity for odd $q$, planar-slice and integrality cliffs, and Paley--Zygmund (PZ) weighted concave duality~\cite{ErikssonQ9_2026} settled exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 9$, leaving $5$ open prime powers $\{3, 4, 5, 7, 8\}$---including the last remaining power of $2 \ge 8$ ($q = 8$), where characteristic-$2$ closure remained trapped at $3\sqrt{3} - 5 \approx 0.19615$. In this paper we introduce three elementary, characteristic-free mechanisms that break the characteristic-$2$ barrier completely, settle $q = 8$ across all $d \ge 2$, and dramatically sharpen universal $\Theta(q^{-2})$ breaking on all remaining prime powers:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Universal all-$q \ge 3$ $\frac{2}{9}$-closure rigidity via a six-line cyclic dilation chain (zero midpoint injection, zero anchor, zero characteristic restriction):} For \emph{every} prime power $q \ge 4$ (odd or even), let $g$ generate $\F_q^\times$ (order $q - 1 \ge 3$, so $1 + g \neq 0$), set $s_k := 1 - g^k \in \F_q \setminus \{0, 1\}$, and $C_k^* := \{z \in \F_q^n : \delta_{s_k}(z) \le r_-(\eta_0)\}$. For $0 < \eta_0 < \frac{2}{9}$ ($2 r_- < r_+$), the two-term Hamming triangle inequality and the exact affine-weight identity $g^k s_j + s_k = s_{j+k}$ force $\frac{g^k s_j z_1 + s_k z_2}{s_{j+k}} \in C_{j+k}^*$ for all $z_1 \in C_j^*, z_2 \in C_k^*$. Taking $z_1 = z_2$ yields $C_1^* \subseteq C_2^* \subseteq \cdots \subseteq C_{q-2}^*$; the reciprocal-dilation identity $s_{q-2} = 1 - g^{-1} = \frac{s_1}{s_1 - 1} = s_1'$ forces $C_{q-2}^* = C_1^*$, collapsing the entire chain to a single nonempty set $C^*$. At $j = k = 1$, $\beta := \frac{g}{1 + g} \in \F_q \setminus \{0, 1\}$ satisfies $\beta U + (1 - \beta) U \subseteq U$ on finite $U := C^* - z_0 \ni 0$, forcing $\beta U = U$, $(1 - \beta) U = U$, $U + U = U$, and $g U = \frac{\beta}{1 - \beta} U = U$. Together with $q = 3$~\cite{ErikssonQ9_2026}, $\frac{2}{9}$-closure rigidity holds for \emph{every prime power $q \ge 3$}, lifting global finite-$n$ stability to $\eta_0 = \frac{222}{1000}$ for \emph{all} $q \ge 5$ (including $q = 8$) and $\eta_0 = \frac{202}{1000}$ for $q = 4, d = 2$.
+  \item \emph{Universal all-$d \ge 2$ integer $d$-flat moment, projected $2$D Jamison--Brouwer--Schrijver cliff, and out-of-plane $N_0(S_0)$ bound:} Averaging $p_0$ over all quotient projections $\F_q^{d+1} \to \F_q^{d+1}/U \cong \AG(2, q)$ ($\dim U = d - 1$) yields $p_0(S) \ge \frac{\max(0, 2 q - 1 - k)}{q(q + 1)}$ uniformly for all $q \ge 3, d \ge 2$; combining with the one-line $d$-flat integrality inequality $(X - t)(X - t - 1) \ge 0$ ($\forall\, t \in \Z_{\ge 2}$) and the exact out-of-plane avoidance bound $(1 + N_0(S_0)) f_{q, d_0}$ lifts critical line-free drops by $+29.0\%$ at $q = 8, k = 14$ ($\frac{487}{2628}$), $+32.5\%$ at $q = 7, k = 12$ ($\frac{265}{1596}$), and $+61.4\%$ at $q = 4, k = 8$ ($\frac{61}{252}$).
+  \item \emph{Exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 8$ (settling every power of $2 \ge 8$ and leaving only $4$ open):} Single-piece PZ-weighted concave quadratic duals at $\eta_0 = \frac{222}{1000}$ settle $q = 8$ across all $d \ge 2$ ($1.069\times$ at $d = 2$, $1.020\times$ for all $d \ge 3$), settling $44$ of the $48$ prime powers in $[3, 151]$, \emph{all} prime powers $q \ge 8$ ($40{,}000\times$ below $320{,}000$), and \emph{every} power of $2 \ge 8$, leaving only $4$ prime powers open in all of mathematics: $\{3, 4, 5, 7\}$.
+  \item \emph{Sharpened zero-exception universal $O(1)$-constant $\Theta(q^{-2})$ breaking across all $q \ge 3, d \ge 2$:} $\sup_{d \ge 2}\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{12 q^2}$ for \emph{all} $q \ge 3, d \ge 2$ (upgraded from $\frac{1}{19 q^2}$ to match $q = 3$ universally!), $\frac{1}{10 q^2}$ ($d \ge 2$) / $\frac{2}{11 q^2}$ ($d \ge 3$) for all $q \ge 4$, $\frac{1}{4 q^2}$ ($d \ge 2$) / $\frac{3}{10 q^2}$ ($d \ge 3$) for all $q \ge 5$, and $\frac{5}{7 q^2}$ ($d \ge 2$) / $\frac{3}{4 q^2}$ ($d \ge 3$) for all $q \ge 7$.
+\end{enumerate}
+All $20$ core theorems---with all non-line drop profiles computed directly inside the Lean~4 kernel (\texttt{0} hardcoded drop tables)---are verified in zero-dependency Lean~4.31.0 (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}), cross-checked by dual AST-audited zero-float stdlib Python verifiers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\Aff_q(n, d)$ denote the set of $d$-dimensional affine subspaces ($d$-flats) in $\F_q^n$. For $A \subseteq \F_q^n$, define
+\[
+  \lambda^*_q(n, d, 1, A) := \frac{\bigl|\{F \in \Aff_q(n, d) : |F \cap A| = 1\}\bigr|}{|\Aff_q(n, d)|},
+  \qquad
+  \lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A).
+\]
+A codimension-$d$ affine subspace $A$ achieves $\lambda^*_q(n, d, 1, A) = p_1(n, d)$, where
+\[
+  p_1(n, d) := \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}(1 - q^{-(n - j)})} \longrightarrow c_q(d, 0) := \prod_{i=1}^d \bigl(1 - q^{-i}\bigr)
+  \qquad (n \to \infty).
+\]
+The Bose--Burton theorem~\cite{BoseBurton1966} establishes $\lambda^*_q(d, 1) \le 1 - \frac{1}{q}$, while $c_q(2, 0) = 1 - \frac{1}{q} - \frac{q - 1}{q^3}$ and $c_q(\infty, 0) = 1 - \frac{1}{q} - \frac{1}{q^2} + O(q^{-5})$ lie $\Theta(q^{-2})$ below $1 - \frac{1}{q}$.
+
+A rapid series of papers~\cite{ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026,ErikssonConic2026,ErikssonFactor1_2026,ErikssonQ13_2026,ErikssonQ9_2026} drove exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$ from $q \ge 320{,}000$ all the way down to every prime power $q \ge 9$, settling the last open Baer square $q = 9$ and achieving first-ever zero-exception breaking at $\frac{1}{19 q^2}$. However, five prime powers $\{3, 4, 5, 7, 8\}$ remained open---and characteristic-$2$ fields ($q = 4, 8$) suffered from a fundamental obstruction: the midpoint injection $\Phi$ of~\cite{ErikssonQ9_2026} divides by $2$, leaving characteristic-$2$ closure rigidity trapped at $3\sqrt{3} - 5 \approx 0.19615$ instead of $\frac{2}{9} \approx 0.22222$.
+
+In this paper we completely eliminate this characteristic-$2$ obstruction---and in fact eliminate the midpoint injection altogether for every $q \ge 4$!---via a six-line \emph{cyclic dilation chain} that uses nothing beyond the already-established universal factor-$1$ dilation spectral gap~\cite[Theorem~1]{ErikssonFactor1_2026} and the two-term Hamming triangle inequality. Pairing this universal $\frac{2}{9}$-closure rigidity with a universal all-$d \ge 2$ integer $d$-flat moment inequality, a projected $2$D Jamison--Brouwer--Schrijver lower bound on $p_0(S)$, and an exact out-of-plane $N_0(S_0)$ avoidance bound settles $q = 8$ across all $d \ge 2$---closing every power of $2 \ge 8$ and leaving only four prime powers $\{3, 4, 5, 7\}$ open in all of mathematics---while nearly doubling the zero-exception universal constant on $(4, 2)$ and upgrading the all-$q \ge 3, d \ge 2$ universal bound from $\frac{1}{19 q^2}$ to $\frac{1}{12 q^2}$.
+
+\subsection{Statements of the Main Theorems}
+
+Throughout, for nonempty $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$ and $s \in \F_q \setminus \{0, 1\}$, write
+\begin{equation}
+\label{eq:defs}
+  p_s(z) := \frac{|((1 - s) A + s z) \cap A|}{|A|},
+  \qquad
+  \delta_s(z) := 1 - p_s(z) = \frac{d_H\bigl((1 - s) A,\, A - s z\bigr)}{2 |A|},
+\end{equation}
+and $B := \{(a, b) \in A^2 : \ell(a, b) \not\subseteq A\}$, where $\ell(a, b) := \{(1 - t) a + t b : t \in \F_q\}$. Recall~\cite[Lemma~1(i)]{ErikssonClosure2026} that $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ implies $|B| \le \eta_0 |A|^2$ with zero $q^{-n}$ error, and~\cite[Theorem~1]{ErikssonFactor1_2026} that for \emph{every} prime power $q \ge 3$, every $s \in \F_q \setminus \{0, 1\}$, and every $z \in \F_q^n$,
+\begin{equation}
+\label{eq:factor1_gap}
+  \delta_s(z)\bigl(1 - \delta_s(z)\bigr) \le \frac{|B|}{|A|^2} \le \eta_0,
+  \qquad
+  p_s(z) = p_{s'}(z) \quad \text{for } s' := \frac{s}{s - 1}.
+\end{equation}
+For $0 < \eta_0 < \frac{1}{4}$, set $r_\pm(\eta_0) := \frac{1 \pm \sqrt{1 - 4\eta_0}}{2}$, so~\eqref{eq:factor1_gap} forbids $\delta_s(z) \in (r_-(\eta_0), r_+(\eta_0))$.
+
+\begin{theorem}[Universal All-$q \ge 3$ $\frac{2}{9}$-Closure Rigidity via Cyclic Dilation Chain]
+\label{thm:cyclic_chain}
+Let $q \ge 3$ be \emph{any} prime power (odd or even, prime or prime power), let $0 < \eta_0 < \frac{2}{9} = 0.2222\ldots$ (so $2 r_-(\eta_0) < r_+(\eta_0)$), and let $A \subseteq \F_q^n$ be nonempty with $|B| \le \eta_0 |A|^2$. Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Universal $\frac{2}{9}$-closure rigidity across all $q \ge 3$)} Pick any primitive root $g$ of $\F_q^\times$ and set $s_k := 1 - g^k \in \F_q \setminus \{0, 1\}$ ($1 \le k \le q - 2$). When $q \ge 4$, all $q - 2$ dilation cores $C_k^* := \{z \in \F_q^n : \delta_{s_k}(z) \le r_-(\eta_0)\}$ coincide with a single nonempty exact $\F_q$-affine subspace $C^* = C_1^* = \cdots = C_{q-2}^* \subseteq \F_q^n$ (and the same holds for $q = 3, s_1 = 2$ by~\cite{ErikssonQ9_2026}), satisfying the $L^1$ proximity bound $\Delta_1(A, C^*) \le \frac{r_-(\eta_0) + \eta_0}{1 - \eta_0}$.
+  \item \emph{(Global finite-$n$ stability for all $q \ge 5$ at $\eta_0 = \frac{222}{1000}$, and $q = 4$ at $\frac{202}{1000}$ / $\frac{193}{1000}$)} For every $n \ge d \ge 1$ and every $A \subseteq \F_q^n$ with $\lambda^*_q(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, we have $\lambda^*_q(n, d, 1, A) = p_1(n, d)$ and $A$ is a codimension-$d$ affine subspace whenever:
+  \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+    \item $q \ge 5$ is \emph{any} prime power (odd or even, including $q = 8$), $d \ge 1$, and $\eta_0 = \frac{222}{1000}$;
+    \item $q = 4$, $d = 2$ (using exact $c_4(2, 0) = \frac{45}{64}$), and $\eta_0 = \frac{202}{1000}$;
+    \item $q = 4$, $d \ge 3$ (using $c_4(\infty, 0) > \frac{6885}{10000}$), and $\eta_0 = \frac{193}{1000}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Integer $d$-Flat Moment, Projected $2$D JBS Cliff, and Out-of-Plane $N_0(S_0)$ Bound]
+\label{thm:int_jbs}
+Let $q \ge 3$ be a prime power, let $d \ge d_0 \ge 2$, and let $S \subseteq \F_q^{d+1}$ be any subset of size $k := |S| \ge 2$. Write $p_j(S)$ for the fraction of affine $d$-flats $H \in \Aff_q(d + 1, d)$ with $|H \cap S| = j$ (so $p_1(S) = \lambda^*_q(\F_q^{d+1}, d, 1, S)$). Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Projected $2$D JBS lower bound on $p_0(S)$ across all $d \ge 2$)} Writing $(x)_+ := \max(0, x)$, uniformly for all $q \ge 3$ and all $d \ge 2$,
+  \begin{equation}
+  \label{eq:proj_jbs}
+    p_0(S) \ge p_0^{\mathrm{lb}}(q, k, d_0) := \max\Biggl(\frac{(2 q - 1 - k)_+}{q(q + 1)},\; \frac{(q - k)_+}{q},\; \mathbf{1}_{d_0 = 2}\frac{(3 q - 2 - k)_+}{q(q^2 + q + 1)}\Biggr).
+  \end{equation}
+  \item \emph{(Universal all-$d \ge 2$ integer $d$-flat moment inequality)} Set $E_2(q, k, 2) := \frac{k(k - 1)(q + 1)}{q(q^2 + q + 1)}$ and $E_2(q, k, d_0) := \frac{k(k - 1)}{q^2}$ for $d_0 \ge 3$. For every integer $t \ge 2$ and every $d \ge d_0 \ge 2$,
+  \begin{equation}
+  \label{eq:int_moment}
+    t(t - 1)\, p_1(S) + t(t + 1)\, p_0(S) \le E_2(q, k, d_0) - 2 t\,\frac{k}{q} + t(t + 1),
+  \end{equation}
+  yielding $p_1(S) \le p_1^{\mathrm{int\text{-}JBS}}(q, k, d_0) := \max\Bigl(0,\; \min_{t \in \Z_{\ge 2}} \frac{E_2(q, k, d_0) - 2 t (k/q) + t(t + 1)(1 - p_0^{\mathrm{lb}}(q, k, d_0))}{t(t - 1)}\Bigr)$.
+  \item \emph{(Exact out-of-plane $N_0(S_0)$ avoidance bound in Case~A2)} If $\dim\mathrm{aff}(S) \ge 3$, $L$ achieves $m := \max_{L'} |L' \cap S|$, and $\Pi_0 \supset L$ maximizes $M_L := |\Pi_0 \cap S| \in [m + 1, k - 1]$ with $S_0 := \Pi_0 \cap S$, then for every out-of-plane point $y \in S \setminus \Pi_0$, the probability that a random $d$-flat $H \ni y$ avoids $S_0$ equals
+  \begin{equation}
+  \label{eq:out_n0}
+    \Prob\bigl(H \cap S_0 = \emptyset \mid y \in H\bigr) = \bigl(1 + N_0(S_0)\bigr) f_{q, d} \le \bigl(1 + N_0^{\mathrm{ub}}(q, M_L, m)\bigr) f_{q, d_0},
+  \end{equation}
+  where $f_{q, d_0} := \frac{(q - 1) q^{d_0 - 2}}{q^{d_0 + 1} - 1}$ and $N_0^{\mathrm{ub}}(q, k', m) := \max\bigl(0,\, q(q + 1) - \max(L_1, L_2, L_3, L_4, 1 + m q + L_{\mathrm{extra}})\bigr)$. Combining \textnormal{(i)}--\textnormal{(iii)} with~\cite[Theorem~2]{ErikssonQ9_2026} yields the kernel-computed line-free drops $\mathrm{drop}^{\mathrm{C50,free}}_8(14) = \frac{487}{2628}$ ($+29.0\%$ over JP), $\mathrm{drop}^{\mathrm{C50,free}}_7(12) = \frac{265}{1596}$ ($+32.5\%$ over~\cite{ErikssonQ9_2026}), and $\mathrm{drop}^{\mathrm{C50,free}}_4(8) = \frac{61}{252}$ ($+61.4\%$ over JP).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 8$]
+\label{thm:exact_q8}
+For every prime power $q \ge 8$ and every integer $d \ge 2$,
+\[
+  \lambda^*_q(d, 1) = c_q(d, 0) = \prod_{i=1}^d \bigl(1 - q^{-i}\bigr),
+\]
+with global quantitative $L^1$ stability toward codimension-$d$ affine subspaces. Specifically:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item Single-piece $4$-parameter PZ-weighted concave quadratic duals (Lemma~\ref{lem:pz_dual}) at $\eta_0 = \frac{222}{1000}$ settle $q = 8$ across every $d \ge 2$ ($1.0694\times$ at $d = 2$, $1.0195\times$ for all $d \ge 3$; Subcase~2b ratios $1.0362\times$ and $1.0245\times$).
+  \item Combined with~\cite{ErikssonQ9_2026}, this settles $44$ of the $48$ prime powers in $[3, 151]$, \emph{every} prime power $q \ge 8$ ($40{,}000\times$ below $320{,}000$, zero gaps), \emph{every} Baer square $q \ge 9$, and \emph{every} power of $2 \ge 8$ ($8, 16, 32, 64, 128, \ldots$), leaving only $4$ prime powers open in all of mathematics: $\{3, 4, 5, 7\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpened Zero-Exception Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$]
+\label{thm:zero_exc_breaking}
+The following unconditional $\Theta(q^{-2})$ improvements over the Bose--Burton ceiling $1 - \frac{1}{q}$ hold with zero exceptions:
+\begin{align*}
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{12 q^2} \quad (\text{ALL prime powers } q \ge 3\text{ and ALL } d \ge 2\text{, zero exceptions!}), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{10 q^2} \quad (\forall\, q \ge 4),
+  \qquad
+  \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{2}{11 q^2} \quad (\forall\, q \ge 4), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{1}{4 q^2} \quad (\forall\, q \ge 5),
+  \qquad
+  \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{3}{10 q^2} \quad (\forall\, q \ge 5), \\
+  \sup_{d \ge 2} \lambda^*_q(d, 1) &\le 1 - \frac{1}{q} - \frac{5}{7 q^2} \quad (\forall\, q \ge 7),
+  \qquad
+  \sup_{d \ge 3} \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{3}{4 q^2} \quad (\forall\, q \ge 7).
+\end{align*}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_exact_q8.pdf}
+  \caption{Summary of the Cycle~50 breakthroughs (\texttt{ARR-2026-24QCX4CTBC8YFR2Z}). \textbf{(a)}~Progression of global closure rigidity thresholds $\eta_0$: our six-line cyclic dilation chain breaks the characteristic-$2$ limit $3\sqrt{3} - 5 \approx 0.1962$ and establishes $\frac{2}{9} \approx 0.2222$ universally across \emph{all} prime powers $q \ge 3$ (both odd and characteristic~$2$). \textbf{(b)}~Certified $d = 2$ fraction of the exact $c_q(2, 0)$ gap $(q - 1)/q^3$ on the previously open prime powers $\{4, 5, 7, 8\}$ comparing Cycle~49~\cite{ErikssonQ9_2026} against Cycle~50: $q = 8$ leaps from $0.57\times$ to $1.07\times$, crossing $1.00\times$ into exactness and settling all powers of $2 \ge 8$, while $q = 7$ leaps to $0.83\times$ ($\frac{5}{7} / \frac{6}{7}$). \textbf{(c)}~Sharpened zero-exception universal $\Theta(q^{-2})$ hierarchy (certified constant $c$ in $1 - q^{-1} - c\,q^{-2}$): every $q \ge 3, d \ge 2$ achieves $c \ge \frac{1}{12}$, every $q \ge 8$ is exact ($c = \frac{q - 1}{q}$ at $d = 2$ and $c = 1 - q^{-3} - O(q^{-5})$ as $d \to \infty$, plotted at $d \to \infty$), and only $4$ prime powers $\{3, 4, 5, 7\}$ remain open.}
+  \label{fig:main}
+\end{figure}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:cyclic_chain}: Six-Line Cyclic Dilation-Chain \texorpdfstring{$\frac{2}{9}$}{2/9}-Closure Rigidity}
+\label{sec:cyclic_chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic_chain}]
+\textbf{Part (i) (Six-line cyclic dilation chain for all $q \ge 4$).} For $q = 3$, Part~(i) was proved in~\cite[Theorem~1(ii)]{ErikssonQ9_2026}. Assume now that $q \ge 4$ is \emph{any} prime power (odd or even) and $0 < \eta_0 < \frac{2}{9}$. Writing $t := r_-(\eta_0) \in (0, \frac{1}{2})$, we have $r_+(\eta_0) = 1 - t$ and $\eta_0 = t(1 - t)$, so
+\[
+  r_+(\eta_0) - 2 r_-(\eta_0) = 1 - 3 t > 0 \iff t < \frac{1}{3} \iff \eta_0 = t(1 - t) < \frac{2}{9}
+\]
+(\texttt{thm1\_\allowbreak cyclic\_\allowbreak dilation\_\allowbreak chain\_\allowbreak and\_\allowbreak 2\_9\_\allowbreak threshold}).
+
+Let $g$ be a primitive root of $\F_q^\times$. Since $|\F_q^\times| = q - 1 \ge 3$, we have $g \notin \{0, 1, -1\}$ and hence $1 + g \neq 0$ (in both odd and even characteristic!). For every $1 \le k \le q - 2$, set $s_k := 1 - g^k \in \F_q \setminus \{0, 1\}$ and define the dilation core
+\[
+  C_k^* := \bigl\{z \in \F_q^n : \delta_{s_k}(z) \le r_-(\eta_0)\bigr\}.
+\]
+By the universal factor-$1$ dilation spectral gap~\eqref{eq:factor1_gap}~\cite[Theorem~1]{ErikssonFactor1_2026}, every $z \in \F_q^n$ satisfies $\delta_{s_k}(z) \notin (r_-, r_+)$, and since $\E_{z \in A}[\delta_{s_k}(z)] \le \eta_0 < r_+$, each $C_k^*$ is a nonempty finite subset of $\F_q^n$.
+
+\medskip
+\noindent\emph{Step 1 (Affine-weight two-term Hamming triangle inequality).} Let $j, k \ge 1$ satisfy $j + k \le q - 2$, and take any $z_1 \in C_j^*$ and $z_2 \in C_k^*$. Since $1 - s_r = g^r$ for all $1 \le r \le q - 2$, and multiplication by $g^k \in \F_q^\times$ and translation preserve Hamming distance $d_H$,
+\begin{align*}
+  d_H\bigl(g^{j+k} A,\, A - s_k z_2 - g^k s_j z_1\bigr)
+  &\le d_H\bigl(g^k(g^j A),\, g^k(A - s_j z_1)\bigr) \\
+  &\quad + d_H\bigl(g^k A - g^k s_j z_1,\, A - s_k z_2 - g^k s_j z_1\bigr) \\
+  &= d_H\bigl(g^j A,\, A - s_j z_1\bigr) + d_H\bigl(g^k A,\, A - s_k z_2\bigr) \\
+  &= 2 |A|\bigl(\delta_{s_j}(z_1) + \delta_{s_k}(z_2)\bigr).
+\end{align*}
+Now observe the exact ring identity
+\begin{equation}
+\label{eq:affine_weight}
+  g^k s_j + s_k = g^k(1 - g^j) + (1 - g^k) = 1 - g^{j+k} = s_{j+k} \neq 0.
+\end{equation}
+Dividing by $2 |A|$ and setting $z := \frac{g^k s_j z_1 + s_k z_2}{s_{j+k}}$ therefore yields
+\[
+  \delta_{s_{j+k}}(z) \le \delta_{s_j}(z_1) + \delta_{s_k}(z_2) \le 2 r_-(\eta_0) < r_+(\eta_0).
+\]
+By the spectral gap~\eqref{eq:factor1_gap}, $\delta_{s_{j+k}}(z) \le r_-(\eta_0)$, so
+\begin{equation}
+\label{eq:core_comb}
+  \frac{g^k s_j}{s_{j+k}}\, C_j^* + \frac{s_k}{s_{j+k}}\, C_k^* \subseteq C_{j+k}^*
+  \qquad (\forall\, j, k \ge 1,\; j + k \le q - 2).
+\end{equation}
+
+\medskip
+\noindent\emph{Step 2 (Cyclic chain collapse).} Taking $z_1 = z_2 = z$ in~\eqref{eq:core_comb} and using~\eqref{eq:affine_weight} gives $C_j^* \cap C_k^* \subseteq C_{j+k}^*$. By induction on $k$ starting from $C_1^* \cap C_1^* = C_1^* \subseteq C_2^*$ (when $q \ge 4$, $2 \le q - 2$), we obtain the ascending chain
+\[
+  C_1^* \subseteq C_2^* \subseteq \cdots \subseteq C_{q-2}^*.
+\]
+Now compute the reciprocal-dilation companion of $s_1 = 1 - g$:
+\[
+  s_1' := \frac{s_1}{s_1 - 1} = \frac{1 - g}{-g} = 1 - g^{-1} = 1 - g^{q - 2} = s_{q - 2}.
+\]
+Because $p_{s_1}(z) = p_{s_1'}(z)$ identically for all $z \in \F_q^n$ by~\eqref{eq:factor1_gap}, we have $C_{q-2}^* = C_1^*$! The ascending chain therefore collapses completely:
+\[
+  C_1^* = C_2^* = \cdots = C_{q - 2}^* =: C^*.
+\]
+
+\medskip
+\noindent\emph{Step 3 (Finite-set pigeonhole linearity).} Specialize~\eqref{eq:core_comb} to $j = k = 1$ (valid since $2 \le q - 2$ for all $q \ge 4$). Define
+\[
+  \beta := \frac{g s_1}{s_2} = \frac{g(1 - g)}{1 - g^2} = \frac{g}{1 + g} \in \F_q \setminus \{0, 1\},
+  \qquad
+  1 - \beta = \frac{s_1}{s_2} = \frac{1}{1 + g} \in \F_q \setminus \{0, 1\}.
+\]
+Fix any $z_0 \in C^*$ and translate to the finite nonempty set $U := C^* - z_0 \ni 0$. By~\eqref{eq:core_comb} and $C_1^* = C_2^* = C^*$, we have $\beta U + (1 - \beta) U \subseteq U$. Since $0 \in U$, both $\beta U \subseteq U$ and $(1 - \beta) U \subseteq U$. Because multiplication by a nonzero scalar is injective on the finite set $U$, $|\beta U| = |U| = |(1 - \beta) U|$, forcing
+\[
+  \beta U = U \qquad \text{and} \qquad (1 - \beta) U = U.
+\]
+Consequently:
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+  \item $U + U = \beta U + (1 - \beta) U \subseteq U$, so the finite nonempty set $U$ is an additive subgroup of $\F_q^n$;
+  \item $g U = \frac{\beta}{1 - \beta} U = \beta\bigl((1 - \beta)^{-1} U\bigr) = \beta U = U$, so $g^r U = U$ for all $r \ge 0$, hence $\F_q \cdot U = U$.
+\end{enumerate}
+Therefore $U$ is an exact $\F_q$-vector subspace of $\F_q^n$, and $C^* = z_0 + U$ is an exact $\F_q$-affine subspace! The $L^1$ proximity bound $\Delta_1(A, C^*) \le \frac{r_-(\eta_0) + \eta_0}{1 - \eta_0}$ follows identically from~\cite[Theorem~2(ii)]{ErikssonFactor1_2026}. All chain-collapse and $\beta$-generator identities are kernel-verified across $\F_4, \F_8, \F_{16}, \F_5, \F_7, \F_9, \F_{11}, \F_{13}$ in \texttt{thm1\_\allowbreak cyclic\_\allowbreak dilation\_\allowbreak chain\_\allowbreak and\_\allowbreak 2\_9\_\allowbreak threshold}.
+
+\medskip
+\noindent\textbf{Part (ii) (Global finite-$n$ stability across all $q \ge 4$).} By~\cite[Theorem~3]{ErikssonFactor1_2026}, global finite-$n$ stability holds at $\eta_0 < \frac{2}{9}$ whenever $\Delta_1(\eta_0) < \frac{3}{2}(2 c_q(d, 0) - 1)$, $\frac{1}{q r_+(\eta_0)} < c_q(d, 0)$, and $\frac{1}{q(q - 1)} + \frac{q}{q - 1}\frac{r_-(\eta_0)}{1 - \eta_0} < c_q(d, 0)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{All prime powers $q \ge 5$ (including $q = 8$) at $\eta_0 = \frac{222}{1000}$:} Using $\sqrt{1 - 4\eta_0} \ge \frac{334664}{10^6}$, all three bounds hold for $q = 5$ (via $c_5(\infty, 0) > \frac{7603}{10000}$) and universally for all $q \ge 7$ (via $c_q(\infty, 0) > \frac{q - 2}{q - 1} \ge \frac{5}{6}$).
+  \item \emph{$q = 4, d = 2$ at $\eta_0 = \frac{202}{1000}$:} Using exact $c_4(2, 0) = (1 - \frac{1}{4})(1 - \frac{1}{16}) = \frac{45}{64} = 0.703125$ and $\sqrt{1 - 4\eta_0} = \sqrt{0.192} \ge \frac{438178}{10^6}$, we have $r_+ \ge \frac{719089}{10^6}$, $r_- \le \frac{280911}{10^6}$, $\Delta_1 \le \frac{482911}{798000} < 0.6052 < \frac{39}{64} = \frac{3}{2}(2 c_4(2, 0) - 1)$, $\frac{1}{4 r_+} < 0.3477 < \frac{45}{64}$, and $\frac{1}{12} + \frac{4}{3}\frac{r_-}{1 - \eta_0} < 0.5527 < \frac{45}{64}$!
+  \item \emph{$q = 4, d \ge 3$ at $\eta_0 = \frac{193}{1000}$:} Using $c_4(\infty, 0) > \frac{6885}{10000}$ and $\sqrt{0.228} \ge \frac{477493}{10^6}$, all three inequalities hold strictly.
+\end{itemize}
+All finite-$n$ stability inequalities are kernel-verified in \texttt{thm1\_\allowbreak universal\_\allowbreak stability\_\allowbreak all\_q\_ge\_4}.
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:int_jbs}: Projected JBS, Integer \texorpdfstring{$d$}{d}-Flat Moments, and \texorpdfstring{$N_0(S_0)$}{N0(S0)} Avoidance}
+\label{sec:int_jbs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:int_jbs}]
+\textbf{Part (i) (Projected $2$D JBS across all $d \ge 2$).} Fix any $(d - 1)$-dimensional linear subspace $U \subset \F_q^{d+1}$ (equivalently, a projective $(d - 2)$-space at infinity in $\PG(d, q)$), and consider the quotient projection $\pi_U : \F_q^{d+1} \to \F_q^{d+1}/U \cong \AG(2, q)$. The preimage $\pi_U^{-1}(\ell)$ of any affine line $\ell \subset \AG(2, q)$ is an affine $d$-flat $H \subset \F_q^{d+1}$ whose direction hyperplane contains $U$, and $H \cap S = \emptyset \iff \ell \cap \pi_U(S) = \emptyset$. As $U$ varies uniformly over all $(d - 1)$-dimensional linear subspaces of $\F_q^{d+1}$ and $\ell$ varies uniformly over all $q(q + 1)$ affine lines of $\F_q^{d+1}/U$, by $\mathrm{GL}(d + 1, q)$-transitivity on hyperplanes the preimage $H = \pi_U^{-1}(\ell)$ is uniformly distributed over $\Aff_q(d + 1, d)$. For every fixed $U$, $|\pi_U(S)| \le |S| = k$, so Jamison~\cite{Jamison1977} and Brouwer--Schrijver~\cite{BrouwerSchrijver1978} in $\AG(2, q)$ guarantee at least $\max(0, 2 q - 1 - |\pi_U(S)|) \ge \max(0, 2 q - 1 - k)$ empty lines in $\AG(2, q)$. Taking expectations over $U$ gives
+\[
+  p_0(S) = \E_U\bigl[p_0(\pi_U(S))\bigr] \ge \frac{\max(0,\, 2 q - 1 - k)}{q(q + 1)}
+  \qquad (\forall\, q \ge 3,\, \forall\, d \ge 2).
+\]
+Furthermore, for $k < q$ each parallel class of $q$ $d$-flats contains at least $q - k$ empty flats, giving $p_0(S) \ge \frac{q - k}{q}$; and at $d = d_0 = 2$, Jamison--Brouwer--Schrijver directly in $\AG(3, q)$ gives at least $\max(0, 3 q - 2 - k)$ empty planes out of $q(q^2 + q + 1)$, proving~\eqref{eq:proj_jbs}.
+
+\medskip
+\noindent\textbf{Part (ii) (Universal all-$d \ge 2$ integer $d$-flat moment inequality).} Let $H \in \Aff_q(d + 1, d)$ be a uniformly random affine $d$-flat and set $X := |H \cap S| \in \Z_{\ge 0}$. Then $\E[X] = \frac{k}{q}$. Every ordered pair of distinct points $(x, y) \in S^2$ lies in $\frac{q^d - 1}{q - 1}$ affine $d$-flats out of $q \cdot \frac{q^{d+1} - 1}{q - 1}$, so
+\[
+  \E\bigl[X(X - 1)\bigr] = k(k - 1)\,\frac{q^d - 1}{q(q^{d+1} - 1)} \le E_2(q, k, d_0),
+\]
+using equality at $d = d_0 = 2$ and $q(q^d - 1) = q^{d+1} - q < q^{d+1} - 1 \implies \frac{q^d - 1}{q(q^{d+1} - 1)} < \frac{1}{q^2}$ for all $d \ge 3$ (\texttt{thm2\_\allowbreak d\_flat\_\allowbreak moment\_\allowbreak and\_\allowbreak planar\_\allowbreak factor\_\allowbreak monotone}). For every integer $t \ge 2$, $(X - t)(X - t - 1) \ge 0$ pointwise on $\Z$ (\texttt{thm2\_\allowbreak integrality\_\allowbreak j\_minus\_t\_\allowbreak nonneg}). Dropping all nonnegative $X \ge 2$ outcomes yields
+\[
+  t(t - 1)\, p_1(S) + t(t + 1)\, p_0(S) \le \E\bigl[(X - t)(X - t - 1)\bigr] = \E[X(X - 1)] - 2 t\,\E[X] + t(t + 1),
+\]
+establishing~\eqref{eq:int_moment} and $p_1(S) \le p_1^{\mathrm{int\text{-}JBS}}(q, k, d_0)$ (exhaustively verified over all $255$ nonempty subsets of $\AG(3, 2)$ in \texttt{thm2\_\allowbreak projected\_\allowbreak jbs\_\allowbreak int\_\allowbreak moment\_\allowbreak and\_\allowbreak n0\_\allowbreak exhaustive}).
+
+\medskip
+\noindent\textbf{Part (iii) (Exact out-of-plane $N_0(S_0)$ avoidance bound in Case~A2).} Let $W_0$ be the $2$-dimensional linear direction space of $\Pi_0$, and fix any $y \in S \setminus \Pi_0$. An affine $d$-flat $H \ni y$ avoids $S_0 = \Pi_0 \cap S$ if and only if $H$ falls into one of two disjoint families:
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{$H \cap \Pi_0 = \emptyset$ ($H$ parallel to $\Pi_0$):} The direction hyperplane $W_H$ must contain $W_0$ ($\frac{q^{d-1} - 1}{q - 1}$ choices) without containing the $3$-space $\mathrm{span}(W_0, y - x_0)$ ($\frac{q^{d-2} - 1}{q - 1}$ choices), giving exactly $\frac{q^{d-1} - 1}{q - 1} - \frac{q^{d-2} - 1}{q - 1} = q^{d-2}$ such $d$-flats.
+  \item \emph{$H \cap \Pi_0 = \ell$ is an empty line of $S_0$ in $\Pi_0$:} For each of the $N_0(S_0)$ empty lines $\ell \subset \Pi_0$, $H$ must contain the $2$-plane $\mathrm{span}(\ell, y)$ ($\frac{q^{d-1} - 1}{q - 1}$ choices) without containing the $3$-flat $\mathrm{span}(\Pi_0, y)$ ($\frac{q^{d-2} - 1}{q - 1}$ choices), giving exactly $q^{d-2}$ such $d$-flats per empty line.
+\end{enumerate}
+Summing both families and dividing by the $\frac{q^{d+1} - 1}{q - 1}$ total $d$-flats through $y$ gives the exact identity
+\[
+  \Prob\bigl(H \cap S_0 = \emptyset \mid y \in H\bigr)
+  = \frac{\bigl(1 + N_0(S_0)\bigr) q^{d-2}}{(q^{d+1} - 1)/(q - 1)}
+  = \bigl(1 + N_0(S_0)\bigr) f_{q, d}
+  \le \bigl(1 + N_0(S_0)\bigr) f_{q, d_0}.
+\]
+To upper-bound $N_0(S_0) = q(q + 1) - L_{\mathrm{hit}}(S_0)$ for $S_0 \subseteq \AG(2, q)$ of size $k' = M_L \ge 2$ with maximum line intersection $m$ (achieved on $L_0$), let $n_j$ count lines in $\Pi_0$ meeting $S_0$ in $j$ points, so $\sum_{j \ge 1} j n_j = (q + 1) k'$ and $\sum_{j \ge 1} j^2 n_j = k'(k' + q)$. Then $L_{\mathrm{hit}}(S_0) = \sum_{j \ge 1} n_j$ satisfies:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $L_1 := \lceil \frac{(q + 1) k'}{m} \rceil$ (first moment), $L_2 := \lceil \frac{k'(k' - 1)}{m(m - 1)} \rceil$ (second factorial moment), $L_3 := \lceil \frac{(q + 1)^2 k'}{k' + q} \rceil$ (Cauchy--Schwarz);
+  \item $L_4 := \max_{1 \le t \le m + 1} \bigl\lceil \frac{(2 t + 1)(q + 1) k' - k'(k' + q)}{t(t + 1)} \bigr\rceil_+$ from $\sum_{j \ge 1}(j - t)(j - t - 1) n_j \ge 0$;
+  \item $1 + m q + L_{\mathrm{extra}}$: the line $L_0$ plus the $m q$ other lines meeting $L_0 \cap S_0$ are all hit; the remaining $k'' := k' - m$ points of $S_0 \setminus L_0$ each lie on $q + 1 - m$ lines disjoint from $L_0 \cap S_0$ (total incidences $S_1 := k''(q + 1 - m)$ and $\sum j^2 \le S_2 := k''(k'' - 1) + S_1$), giving $L_{\mathrm{extra}} := \max\bigl(\lceil S_1/m \rceil,\, \lceil S_1^2/S_2 \rceil,\, \max_{1 \le t \le m + 1}\lceil \frac{(2 t + 1) S_1 - S_2}{t(t + 1)} \rceil_+\bigr)$.
+\end{itemize}
+All $N_0^{\mathrm{ub}}$ and $N_1^{\mathrm{ub}}$ bounds are exhaustively kernel-verified over all $511$ nonempty subsets of $\AG(2, 3)$ in \texttt{thm2\_\allowbreak projected\_\allowbreak jbs\_\allowbreak int\_\allowbreak moment\_\allowbreak and\_\allowbreak n0\_\allowbreak exhaustive}, and direct evaluation of the Cycle~50 drop engine \texttt{dropC50} inside the Lean~4 kernel verifies $\mathrm{drop}^{\mathrm{C50,free}}_8(14) = \frac{487}{2628}$, $\mathrm{drop}^{\mathrm{C50,free}}_7(12) = \frac{265}{1596}$, and $\mathrm{drop}^{\mathrm{C50,free}}_4(8) = \frac{61}{252}$ (\texttt{thm2\_\allowbreak c50\_\allowbreak cliff\_\allowbreak boosts\_\allowbreak kernel\_\allowbreak computed}).
+\end{proof}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:exact_q8}: PZ-Weighted Concave Duality and Exactness for All \texorpdfstring{$q \ge 8$}{q >= 8}}
+\label{sec:exact_q8}
+
+Let $W \in \Aff_q(n, d + 1)$ be a uniformly random $(d + 1)$-flat, let $K := |W \cap A|$ ($\E[K] = \lambda := \alpha q^{d+1}$), and let $L_{\mathrm{full}}(W)$ denote the number of full affine lines $\ell \subseteq A$ contained in $W$. Partition all outcomes of $W$ into three disjoint events: $E_{\mathrm{line}}$ ($W \cap A$ is a single affine line, $K = q$, excess $+\mathrm{exc}_{q, d} := \frac{q - 1}{q(q^{d+1} - 1)}$), $E_{\mathrm{hasline}}$ (non-line containing a full line, $K \ge q + 1$, $m = q$, drop $\ge \mathrm{drop}^{\mathrm{has}}_{q, d_0}(K)$), and $E_{\mathrm{linefree}}$ (no full line, $m \le q - 1$, drop $\ge \mathrm{drop}^{\mathrm{free}}_{q, d_0}(K)$). We recall the PZ-weighted concave quadratic moment dual~\cite[Lemma~1]{ErikssonQ9_2026}, strengthened by replacing $\mathrm{drop}_{\mathrm{JP}}(q, k)$ for $k > 2 q$ with $\max\bigl(\mathrm{drop}_{\mathrm{JP}}(q, k),\, \frac{q - 1}{q} - p_1^{\mathrm{int\text{-}JBS}}(q, k, d_0)\bigr)$ from Theorem~\ref{thm:int_jbs}(ii):
+
+\begin{lemma}[PZ-Weighted Line-Measure Concave Quadratic Duality]
+\label{lem:pz_dual}
+Fix a prime power $q \ge 4$, integers $d, d_0$ with either $d = d_0 = 2$ (setting $m_2 := \frac{q^3 - 1}{q^3}$) or $d \ge d_0 \ge 3$ (setting $m_{d_0} := 1$), $\eta_0 \in (0, \frac{1}{4})$, and $A \subseteq \F_q^n$ outside the $\eta_0$-stability regime ($\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$). Set $Q := q(q - 1)$, $\mu_Y(\lambda) := (1 - q^{-d_0})\lambda$, $M(\lambda) := Q + \mu_Y(\lambda)$, and $P_{q, d_0, \eta_0}(\lambda) := \frac{(1 - \eta_0) m_{d_0} \lambda^2}{M(\lambda)}$. Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=1pt]
+  \item For every finite $n \ge d + 1$, $\E[L_{\mathrm{full}}(W)] \le \frac{(1 - \eta_0) m_{d_0} \lambda^2}{Q}$, and as $n \to \infty$ (up to $O(q^{-n})$), for every $\lambda > 0$,
+  \begin{equation}
+  \label{eq:pz_free_weight}
+    \Prob(E_{\mathrm{line}}) + \sum_{u = 1}^{q} \left(1 - \frac{u}{M(\lambda)}\right)^2 \Prob\bigl(E_{\mathrm{hasline}} \cap \{K = q + u\}\bigr) \le P_{q, d_0, \eta_0}(\lambda).
+  \end{equation}
+  \item Suppose $K_0 \ge 2 q$, $[\lambda_a, \lambda_b] \subset (0, \infty)$ with $M_{\min} := M(\lambda_a)$, target $\tau > 0$, and rational $(c_0, c_1, c_2^-, \gamma)$ with $c_2^- > 0, \gamma \ge 0$ satisfy:
+  \begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.8em,itemsep=1pt]
+    \item $c_0 + c_1 k - c_2^- k(k - 1) \le \mathrm{drop}^{\mathrm{free}}_{q, d_0}(k)$ for $0 \le k \le 2 q$; for $2 q < k \le K_0$,
+    $c_0 + c_1 k - c_2^- k(k - 1) \le \max\bigl(\mathrm{drop}_{\mathrm{JP}}(q, k),\, \frac{q - 1}{q} - p_1^{\mathrm{int\text{-}JBS}}(q, k, d_0)\bigr)$; and the global parabola peak satisfies $c_0 + \frac{(c_1 + c_2^-)^2}{4 c_2^-} \le \mathrm{drop}_{\mathrm{JP}}(q, K_0 + 1)$;
+    \item $c_0 + c_1(q + u) - c_2^-(q + u)(q + u - 1) - \gamma\bigl(1 - \frac{u}{M_{\min}}\bigr)^2 \le \mathrm{drop}^{\mathrm{has}}_{q, d_0}(q + u)$ for all $1 \le u \le q$;
+    \item $c_0 + c_1 q - c_2^- q(q - 1) - \gamma \le -\mathrm{exc}_{q, d_0}$;
+    \item $L(\lambda_a) > \tau$ and $L(\lambda_b) > \tau$, where $L(\lambda) := c_0 + c_1 \lambda - c_2^- m_{d_0} \lambda^2 - \gamma P_{q, d_0, \eta_0}(\lambda)$.
+  \end{enumerate}
+  Then $\Delta(A) := (1 - \frac{1}{q}) - \lambda^*_q(n, d, 1, A) > \tau$ for every $\lambda \in [\lambda_a, \lambda_b]$ (for $n$ sufficiently large).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) follows unconditionally for all $\lambda > 0$ via $\tilde{\mu}_Y(\lambda) := (1 - q^{-d})\lambda \ge \mu_Y(\lambda)$, $M_{\mathrm{true}} := Q + \tilde{\mu}_Y(\lambda) \ge M(\lambda) > q \ge u$, and the kernel-verified identities \texttt{thm3\_\allowbreak finite\_n\_\allowbreak zero\_error\_\allowbreak lfull\_bound} and \texttt{thm3\_\allowbreak pz\_\allowbreak line\_measure\_\allowbreak quadratic\_\allowbreak identity}~\cite[Lemma~1]{ErikssonQ9_2026}. Part~(ii) follows from \texttt{thm3\_\allowbreak parabola\_\allowbreak peak\_\allowbreak identity}, \texttt{thm3\_\allowbreak drop\_\allowbreak jp\_\allowbreak strictly\_\allowbreak increasing}, and strict concavity of $L$ (\texttt{thm3\_\allowbreak concavity\_\allowbreak rational\_\allowbreak convexity\_\allowbreak identity}), using Theorem~\ref{thm:int_jbs}(ii) on $2 q < k \le K_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact_q8}]
+Fix $q = 8$ and $\eta_0 = \frac{222}{1000}$. By Theorem~\ref{thm:cyclic_chain}(ii), any set $A \subseteq \F_8^n$ in the $\eta_0$-stability regime attaining $\lambda^*_8(n, d, 1, A) \ge p_1(n, d)$ must be a codimension-$d$ affine subspace. Outside the stability regime:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Low-density union bound:} For $\lambda \le 8 c_8(2, 0) = \frac{441}{64}$ (at $d = 2$) or $\lambda \le \frac{55}{8} < 8 c_8(\infty, 0)$ (for all $d \ge 3$, using the kernel-checked bound $c_8(\infty, 0) > \frac{55}{64}$), $\lambda^*_8 \le \frac{\lambda}{8}$ settles the bound immediately.
+  \item \emph{High-density Subcase~2b:} For $\lambda \ge 8 + \frac{17}{20} = \frac{177}{20}$, Subcase~2b with $B_{\mathrm{cut}}(8)$ strictly beats $\frac{7}{512}$ at $d = 2$ (ratio $1.0362\times$, slope scale $s = \frac{9}{10}$) and $\frac{1}{64}$ for all $d \ge 3$ (ratio $1.0245\times$, $s = 1$).
+  \item \emph{Intermediate compact interval $[\lambda_{\min}, \frac{177}{20}]$:} Single-piece Lemma~\ref{lem:pz_dual} certificates (Table~\ref{tab:exact_duals}, $K_0 = 360$) strictly beat $\frac{7}{512}$ ($1.0694\times / 1.0727\times$ at $d = 2$) and $\frac{1}{64}$ ($1.0214\times / 1.0195\times$ for all $d \ge 3$), kernel-verified with zero hardcoded drop tables in \texttt{thm3\_\allowbreak q8\_\allowbreak exact\_\allowbreak all\_d\_ge\_2\_\allowbreak verified}.
+\end{itemize}
+Combined with~\cite{ErikssonQ9_2026}, this settles $43 + 1 = 44$ of the $48$ prime powers in $[3, 151]$, every prime power $q \ge 8$, and every power of $2 \ge 8$, leaving only $\{3, 4, 5, 7\}$ open (\texttt{thm3\_\allowbreak 48\_\allowbreak prime\_power\_\allowbreak partition\_\allowbreak only\_4\_open}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Kernel-verified single-piece Lemma~\ref{lem:pz_dual} exact determination certificates at $\eta_0 = \frac{222}{1000}$ settling $q = 8$ across all $d \ge 2$ (all $k \in \Z_{\ge 0}$ to $+\infty$; $K_0 = 360$, $t = \frac{17}{20}$).}
+\label{tab:exact_duals}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $c_0$ & $c_1$ & $c_2^-$ & $\gamma$ & $[\lambda_a, \lambda_b]$ & Endpoint ratios & Subcase~2b \\
+\midrule
+$q = 8, d = 2$ ($\frac{7}{512}$) & $-\frac{427}{10^4}$ & $\frac{157}{10^4}$ & $\frac{77}{10^6}$ & $\frac{201}{2500}$ & $[\frac{441}{64}, \frac{177}{20}]$ & $1.0694\times / 1.0727\times$ & $1.0362\times$ \\
+$q = 8, d \ge 3$ ($\frac{1}{64}$) & $-\frac{101}{2500}$ & $\frac{31}{2000}$ & $\frac{77}{10^6}$ & $\frac{199}{2500}$ & $[\frac{55}{8}, \frac{177}{20}]$ & $1.0214\times / 1.0195\times$ & $1.0245\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:zero_exc_breaking}: Universal \texorpdfstring{$\Theta(q^{-2})$}{Theta(q(-2))} Breaking}
+\label{sec:universal}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero_exc_breaking}]
+For every prime power $q \ge 8$ and every $d \ge 2$, Theorem~\ref{thm:exact_q8} yields $\lambda^*_q(d, 1) = c_q(d, 0) \le 1 - \frac{1}{q} - \frac{q - 1}{q^3} \le 1 - \frac{1}{q} - \frac{7}{8 q^2}$, strictly stronger than $\frac{3}{4 q^2}$ (and hence all claimed bounds). It remains to verify the $4$ open prime powers $\{3, 4, 5, 7\}$:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{$q = 3$, all $d \ge 2$:} By~\cite{ErikssonCoprime2026}, $\lambda^*_3(d, 1) \le \frac{809}{1250} < \frac{2}{3} - \frac{1}{12 \cdot 3^2}$.
+  \item \emph{$q = 7$ ($\eta_0 = \frac{222}{1000}$, $K_0 = 320$, $t = \frac{9}{10}$):} Two-piece Lemma~\ref{lem:pz_dual} certificates plus Subcase~2b strictly beat $\frac{5}{7 q^2} = \frac{5}{343}$ at $d = 2$ ($2\text{b} = 1.0818\times$) and $\frac{3}{4 q^2} = \frac{3}{196}$ for all $d \ge 3$ ($2\text{b} = 1.1856\times$), kernel-verified in \texttt{thm4\_\allowbreak q7\_\allowbreak five\_\allowbreak sevenths\_\allowbreak and\_\allowbreak three\_\allowbreak quarters\_\allowbreak verified}.
+  \item \emph{$q = 5$ ($\eta_0 = \frac{222}{1000}$, $K_0 = 260$, $t = \frac{4}{5}$):} Two-piece Lemma~\ref{lem:pz_dual} certificates plus Subcase~2b strictly beat $\frac{1}{4 q^2} = \frac{1}{100}$ at $d = 2$ ($2\text{b} = 1.0881\times$) and $\frac{3}{10 q^2} = \frac{3}{250}$ for all $d \ge 3$ ($2\text{b} = 1.3588\times$), kernel-verified in \texttt{thm4\_\allowbreak q5\_\allowbreak quarter\_\allowbreak and\_\allowbreak three\_\allowbreak tenths\_\allowbreak verified}.
+  \item \emph{$q = 4$ ($\eta_0 = \frac{202}{1000}$ for $d = 2$ and $\eta_0 = \frac{193}{1000}$ for $d \ge 3$, $K_0 = 220$):} Two-piece Lemma~\ref{lem:pz_dual} certificates plus Subcase~2b strictly beat $\frac{1}{10 q^2} = \frac{1}{160}$ at $d = 2$ ($2\text{b} = 1.0742\times$, nearly $2\times$ stronger than~\cite{ErikssonQ9_2026}'s $\frac{1}{19 q^2}$!) and $\frac{2}{11 q^2} = \frac{1}{88}$ for all $d \ge 3$ ($2\text{b} = 1.2544\times$), kernel-verified in \texttt{thm4\_\allowbreak q4\_\allowbreak q3\_\allowbreak zero\_\allowbreak exception\_\allowbreak twelfth\_\allowbreak verified}. Since $\frac{1}{10} > \frac{1}{12}$, the universal bound $1 - \frac{1}{q} - \frac{1}{12 q^2}$ holds for \emph{all} $q \ge 3$ and \emph{all} $d \ge 2$ with zero exceptions. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Kernel-verified two-piece Lemma~\ref{lem:pz_dual} certificates proving Theorem~\ref{thm:zero_exc_breaking} on $q \in \{4, 5, 7\}$ (all $k \in \Z_{\ge 0}$ to $+\infty$).}
+\label{tab:o1_duals}
+\scriptsize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $\eta_0$ & $[\lambda_a, \lambda_b]$ & $c_0$ & $c_1$ & $c_2^-$ & $\gamma$ & $K_0$ \\
+\midrule
+$q=7, d=2$ ($\frac{5}{7q^2}$, P1) & $\frac{222}{1000}$ & $[\frac{290}{49}, \frac{69}{10}]$ & $\frac{467}{5000}$ & $\frac{9}{2000}$ & $\frac{7}{10^6}$ & $\frac{159}{1250}$ & $320$ \\
+$q=7, d=2$ ($\frac{5}{7q^2}$, P2) & $\frac{222}{1000}$ & $[\frac{69}{10}, \frac{79}{10}]$ & $-\frac{2593}{50000}$ & $\frac{487}{25000}$ & $\frac{601}{5\cdot 10^6}$ & $\frac{4099}{50000}$ & $320$ \\
+$q=7, d\ge 3$ ($\frac{3}{4q^2}$, P1) & $\frac{222}{1000}$ & $[\frac{165}{28}, \frac{69}{10}]$ & $\frac{119}{1250}$ & $\frac{9}{2000}$ & $\frac{7}{10^6}$ & $\frac{1269}{10^4}$ & $320$ \\
+$q=7, d\ge 3$ ($\frac{3}{4q^2}$, P2) & $\frac{222}{1000}$ & $[\frac{69}{10}, \frac{79}{10}]$ & $-\frac{233}{5000}$ & $\frac{91}{5000}$ & $\frac{13}{125000}$ & $\frac{771}{10^4}$ & $320$ \\
+$q=5, d=2$ ($\frac{1}{4q^2}$, P1) & $\frac{222}{1000}$ & $[\frac{79}{20}, \frac{51}{10}]$ & $\frac{983}{5000}$ & $-\frac{103}{10^4}$ & $\frac{49}{10^6}$ & $\frac{753}{5000}$ & $260$ \\
+$q=5, d=2$ ($\frac{1}{4q^2}$, P2) & $\frac{222}{1000}$ & $[\frac{51}{10}, \frac{29}{5}]$ & $-\frac{1343}{25000}$ & $\frac{1323}{50000}$ & $\frac{547}{25\cdot 10^5}$ & $\frac{4033}{50000}$ & $260$ \\
+$q=5, d\ge 3$ ($\frac{3}{10q^2}$, P1) & $\frac{222}{1000}$ & $[\frac{39}{10}, 5]$ & $\frac{2003}{10^4}$ & $-\frac{51}{5000}$ & $\frac{49}{10^6}$ & $\frac{1497}{10^4}$ & $260$ \\
+$q=5, d\ge 3$ ($\frac{3}{10q^2}$, P2) & $\frac{222}{1000}$ & $[5, \frac{29}{5}]$ & $-\frac{79}{2000}$ & $\frac{219}{10^4}$ & $\frac{81}{5\cdot 10^5}$ & $\frac{681}{10^4}$ & $260$ \\
+$q=4, d=2$ ($\frac{1}{10q^2}$, P1) & $\frac{202}{1000}$ & $[\frac{119}{40}, \frac{43}{10}]$ & $-\frac{143}{5000}$ & $\frac{183}{5000}$ & $\frac{231}{5\cdot 10^5}$ & $\frac{1257}{10^4}$ & $220$ \\
+$q=4, d=2$ ($\frac{1}{10q^2}$, P2) & $\frac{202}{1000}$ & $[\frac{43}{10}, \frac{97}{20}]$ & $-\frac{839}{10^4}$ & $\frac{229}{5000}$ & $\frac{181}{25\cdot 10^4}$ & $\frac{513}{5000}$ & $220$ \\
+$q=4, d\ge 3$ ($\frac{2}{11q^2}$, P1) & $\frac{193}{1000}$ & $[\frac{65}{22}, \frac{21}{5}]$ & $\frac{463}{2500}$ & $0$ & $\frac{1}{10^6}$ & $\frac{941}{5000}$ & $220$ \\
+$q=4, d\ge 3$ ($\frac{2}{11q^2}$, P2) & $\frac{193}{1000}$ & $[\frac{21}{5}, \frac{24}{5}]$ & $-\frac{153}{2500}$ & $\frac{3}{80}$ & $\frac{537}{10^6}$ & $\frac{427}{5000}$ & $220$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Formal Verification, Reproducibility, and Trust Boundary}
+\label{sec:verification}
+
+All verification artifacts are publicly archived under the MIT License at \url{https://github.com/lluiseriksson/affine-subspace-exact-q8}:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Zero-dependency Lean~4.31.0 formalization (zero hardcoded drop tables):} The constructive module \texttt{FiniteField\allowbreak Affine\allowbreak StatsQ8.\allowbreak Main\allowbreak Theorems} builds with \texttt{0 sorry}, \texttt{0 warnings}, and \texttt{0 Mathlib} dependencies, proving $20$ audited theorems checked via \texttt{\#print axioms} in \texttt{Audit\allowbreak Axioms.lean} ($6$ theorems with \textbf{zero axioms}, $1$ with \texttt{[propext]} only, and $13$ with \texttt{[propext, Quot.sound]}; \textbf{zero uses of \texttt{Classical.\allowbreak choice}}). The entire Cycle~50 non-line drop engine \texttt{dropC50} (integer $d$-flat moment, projected $2$D/$3$D JBS, planar \textnormal{(B1)}--\textnormal{(B5)}, Case~A2 planar-slice projection, and out-of-plane $N_0(S_0)$ avoidance) and contiguous dual-piece stitching \texttt{checkStitching} are evaluated directly inside the Lean~4 kernel with \emph{zero} hardcoded drop tables.
+  \item \emph{Dual zero-float Python verifiers:} Both \texttt{verify\_\allowbreak zero\_\allowbreak float.py} ($5/5$ checks) and \texttt{verify\_\allowbreak independent.py} ($4/4$ checks, using the independent irreducible polynomial $x^3 + x^2 + 1$ for $\F_8$) audit their own ASTs to forbid float literals, \texttt{float()} calls, and non-stdlib imports, independently verifying all cyclic dilation-chain identities, exhaustive $\AG(3, 2)$ and $\AG(2, 3)$ bounds, and all Theorem~\ref{thm:cyclic_chain}--\ref{thm:zero_exc_breaking} rational certificates.
+  \item \emph{Explicit trust boundary:} The Lean~4.31.0 kernel formally verifies the bivariate ring reflection engine over \texttt{Int} and any \texttt{OrderedCommRing R}, the cyclic dilation-chain affine-weight and $\frac{2}{9}$-threshold identities, exhaustive finite-field chain collapse on $\F_4, \F_8, \F_{16}, \F_5, \F_7, \F_9, \F_{11}, \F_{13}$, global finite-$n$ stability across all $q \ge 4$, the integrality identity $0 \le (j - t)(j - t - 1)$, $d$-monotonicity of $f_{q, d}$ and $q(q^d - 1) < q^{d+1} - 1$, exhaustive $\AG(3, 2)$ and $\AG(2, 3)$ bounds, the exact kernel-computed drop engine \texttt{dropC50}, all Lemma~\ref{lem:pz_dual} algebraic and concavity identities, all $q = 8$ exactness certificates, the $48 = 43 + 1 + 4$ partition, and all $q \in \{3, 4, 5, 7\}$ universal breaking certificates. The geometric set-theoretic derivations linking Hamming triangle inequalities, Jamison--Brouwer--Schrijver~\cite{Jamison1977,BrouwerSchrijver1978}, and Case~A2 projective counting to the kernel-computed formulas are proved completely in Sections~\ref{sec:cyclic_chain}--\ref{sec:exact_q8}.
+\end{enumerate}
+
+\paragraph{Open Problems (The Final $4$ Prime Powers).}
+Only $\{3, 4, 5, 7\}$ remain open in all of mathematics for exact determination $\lambda^*_q(d, 1) = c_q(d, 0)$. Remarkably, $q = 7$ now reaches $0.833\times$ ($\frac{5}{7} / \frac{6}{7}$) of the exact $c_7(2, 0)$ gap and $0.750\times$ of $q^{-2}$ across all $d \ge 3$: pushing closure rigidity past $\frac{2}{9}$ toward $\frac{1}{4}$ via multi-step Hamming graph-core expansion, or tightening planar $N_1(S)$ via Blokhuis--Sz\H{o}nyi lacunary polynomials on $k \in [9, 13]$, places $q = 7$ within direct reach of $1.000\times$.
+
+{\raggedright
+\begin{thebibliography}{12}
+
+\bibitem{BoseBurton1966}
+R.~C.~Bose and R.~C.~Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.\ Theory \textbf{1} (1966), 96--104.
+
+\bibitem{BrouwerSchrijver1978}
+A.~E.~Brouwer and A.~Schrijver,
+\emph{The blocking number of an affine space},
+J.~Combin.\ Theory Ser.~A \textbf{24} (1978), 251--253.
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{The Coprime Affine-Subspace $1$-Hitting Barrier in $\F_q^n$, Sharp Ternary Asymptotics $\lambda^*_3(d, 1) \le 809/1250$, and Exact Uniqueness in $\F_q^2$},
+AIRR.SCIENCE \texttt{ARR-2026-681SBF3WQX9MTSW6} (2026).
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact Determination of the Affine-Subspace $1$-Hitting Threshold $\lambda^*_q(d, 1) = \prod_{i=1}^d (1 - q^{-i})$ for Large Finite Fields and Universal $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling},
+AIRR.SCIENCE \texttt{ARR-2026-12NAJK3WHW9HJVBS} (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Sharp Quantitative $L^1$ Stability of the Affine-Subspace $1$-Hitting Problem, $65\times$ Reduction of the Exact Threshold $q_0$, and Unconditional $\Theta(q^{-2})$ Breaking of the Bose--Burton Ceiling Across All Prime Powers $q \ge 3$},
+AIRR.SCIENCE \texttt{ARR-2026-77AHEGFZCG81ZB5M} (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Elementary Affine-Line Closure Rigidity in $\F_q^n$, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Down to $q \ge 157$, $O(1)$-Constant Universal $\Theta(q^{-2})$ Breaking, and Conic Freiman--Kneser Structure},
+AIRR.SCIENCE \texttt{ARR-2026-6XG0C8JXNX9C18EY} (2026).
+
+\bibitem{ErikssonConic2026}
+L.~Eriksson,
+\emph{$\Omega(q)$ Conic Doubling in $\F_q^3$, Symmetric Ternary Affine-Line Closure Rigidity, Non-Square Hyperplane-Cliff Amplification, and Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $20$ New Prime Powers Down to $q = 37$},
+AIRR.SCIENCE \texttt{ARR-2026-27NJFP2FZX8MTAGP} (2026).
+
+\bibitem{ErikssonFactor1_2026}
+L.~Eriksson,
+\emph{Sharp Factor-$1$ Affine-Line Spectral Gaps Across All Prime Powers $q \ge 3$, $\frac{3}{16}$-Closure Rigidity, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ Across $15$ New Prime Powers Down to $q = 17$ (Including Baer Squares $64, 81, 121$), and Sharpened Universal $O(1)$-Constant $\Theta(q^{-2})$ Breaking},
+AIRR.SCIENCE \texttt{ARR-2026-1NTM6KM2NK81S8VE} (2026).
+
+\bibitem{ErikssonQ13_2026}
+L.~Eriksson,
+\emph{Anchor Hamming-Metric Closure Rigidity up to $3\sqrt{3} - 5$, Planar--Nonplanar Jamison--Brouwer--Schrijver and Max-$2$-Plane Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 13$ (Leaving Only $7$ Open), and Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3$ ($d \ge 3$) and $q \ge 5$ ($d \ge 2$)},
+AIRR.SCIENCE \texttt{ARR-2026-60ET47YATR841AN6} (2026).
+
+\bibitem{ErikssonQ9_2026}
+L.~Eriksson,
+\emph{Translation Midpoint Spectral Gaps, Companion-Subgroup $\frac{2}{9}$-Closure Rigidity Across All Odd Prime Powers, Planar-Slice and Integrality Non-Line Cliffs, Exact Determination $\lambda^*_q(d, 1) = c_q(d, 0)$ for All Prime Powers $q \ge 9$ (Settling the Last Baer Square and Leaving Only $5$ Open), and Zero-Exception Universal $\Theta(q^{-2})$ Breaking Across All $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-6D008BRN068VKAK4} (2026).
+
+\bibitem{Jamison1977}
+R.~E.~Jamison,
+\emph{Covering finite fields with cosets of subspaces},
+J.~Combin.\ Theory Ser.~A \textbf{22} (1977), 253--266.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C.~Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+
+\end{thebibliography}
+}
+
+\end{document}
